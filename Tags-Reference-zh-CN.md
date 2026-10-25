@@ -13,6 +13,7 @@
   - [配方](Recipes-zh-CN)
   - [游戏场景](GameScene-zh-CN)
   - [注解](Annotations-zh-CN)
+- 修改 `ContentTabs` 时请按照[跨渲染器维护清单](ContentTabs-Maintenance)逐项核对。
 
 ## 行内与流式标签
 
@@ -20,6 +21,7 @@
 | --- | --- | --- |
 | `<a>` | 内部/外部链接，以及可选锚点名 | `href`, `title`, `name` |
 | `<br>` | 换行 | `clear="none\|left\|right\|all"` |
+| `<wbr>` | 词内可选换行点 | 无 |
 | `<kbd>` | 键位风格行内强调 | 无 |
 | `<sub>` | 较小的下标风格行内文本 | 无 |
 | `<sup>` | 较小的上标风格行内文本 | 无 |
@@ -48,7 +50,7 @@
 | 标签 | 用途 | 关键属性 |
 | --- | --- | --- |
 | `<div>` | 透传块包装器 | 无 |
-| `<ContentTabs>` | 将可替代的富内容分组到独立标签页中 | `title`、`color`、`icon`、`iconPng`、`icon_png`、`iconItem`、`icon_item`、`default`、`defaultIndex` |
+| `<ContentTabs>` | 将可替代的富内容分组到独立标签页中 | `title`、`color`、`background`、`icon`、`iconPng`、`icon_png`、`iconItem`、`icon_item`、`default`、`defaultIndex` |
 | `<Tab>` | `<ContentTabs>` 内的单个内容面板 | `title` |
 | `<details>` | 可折叠运行时块 | `open`、`width`、`height`、`wrap`、`align` |
 | `<FileTree>` | 目录树式大纲（带连接线） | `indent`、`gap` |
@@ -111,6 +113,18 @@ Text before.<br clear="all" />Text after.
 - `right`
 - `all`
 
+### `<wbr>`
+
+在单词内部标记一个可选的换行位置，作用与 HTML 的 `<wbr>` 元素相同。它不显示任何内容，也不占宽度；只有整个单词放不下时才会在这里换行，例如低分辨率下窄表格单元格里的长名称或长数字。
+
+````md
+| Block | Rate |
+| --- | --- |
+| Cobble<wbr>stone/s | 11,<wbr>520 |
+````
+
+`<wbr>` 和 `<wbr />` 两种写法都可以，标签不接受属性。与插入空格不同，单词放得下时不会留下任何间隙。Site Export 和 Web Editor 会输出原生的 `<wbr>`。
+
 ### `<kbd>`、`<sub>` 与 `<sup>`
 
 GuideNH 运行时支持一小组常见的小写文档标签：
@@ -151,6 +165,7 @@ Water is H<sub>2</sub>O and x<sup>2</sup> is a square.
   title="实现方案"
   icon="</>"
   color="#4f8cff"
+  background="#20252d"
   default="Java"
 >
   <Tab title="Java">
@@ -167,6 +182,7 @@ Water is H<sub>2</sub>O and x<sup>2</sup> is a square.
 - `default` 会匹配第一个 `title` 完全相同的标签页
 - `defaultIndex` 使用从 `0` 开始的下标，并且在同时出现时优先级高于 `default`
 - `color` 可选，用 `#RRGGBB` 或 `#AARRGGBB` 覆盖左侧强调线与选中标签的高亮颜色
+- `background` 可选，用 `#RRGGBB`、`#AARRGGBB` 或 `transparent` 覆盖标签容器背景；省略时保留默认灰色引用块背景
 - `title` 会在标签栏上方增加一个可选的纯文本标题
 - `icon`、`iconPng` / `icon_png`、`iconItem` / `icon_item` 与 Markdown 标记/引用块标题的图标语义完全一致
 - 非法子节点或非法默认值会渲染为面向作者的可见错误
